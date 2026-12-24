@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ganesa Co-Living</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c6f7d"><meta name="apple-mobile-web-app-title" content="Ganesa">
+<link rel="icon" id="ic" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4AgMAAABECt5BAAAACVBMVEX/////yz0Mb33D2niqAAAA7ElEQVR42u3XPRKCQAwF4PCGylN6NGsrj7AHskhl487EQvlJ8lwrtQkd80EeJCwM01lGG6S4+Dtsbchdh6zd789+tw2zLR7guYvogFWkD7iJ2Hu2dHUI0SEcITqEI3XU9RWxtq+OWNtXR+6ocTbSeKRoF44U7cJBhmmMjU0dQkoqYSUXueNGbnHj+34Sl8QqQqqDPqMW2fgDjXxb+yiw6O1o8OVhni2u3Oa4R1bHGrk7jitzSQOPXk548jXzdccts21s7KXUVu6MdWVl3EVEptc39HZ0djjV6/5fPKdBuOFU14qLP/FU/wbFP+IHZhZQ5IGNCwoAAAAASUVORK5CYII="><link rel="apple-touch-icon" id="ia"><script>ia.href=ic.href</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f7f7,#0a1719);--card:light-dark(#fff,#12262a);--ink:light-dark(#12282c,#e8f3f3);--soft:light-dark(#4d676c,#a0babd);--line:light-dark(#d3e2e3,#2a454c);--pool:light-dark(#0c6f7d,#0a4a55);--link:light-dark(#0c6f7d,#6fd0dc);--sel:light-dark(#d5ecee,#174a53);--sun:#ffcb3d;--full:light-dark(#b8442c,#cf5237);--dir:light-dark(#2d7d92,#2f8aa1);--air:light-dark(#c8413f,#d2524f);--oth:light-dark(#b5dbe6,#a5cfdb);--block:light-dark(#61737a,#647a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.15;font-weight:800}
+.b{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.p{background:var(--sun);border-color:var(--sun);color:#2a2000;font-weight:800}.b:disabled{opacity:.5}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px;box-shadow:0 0 0 5px #12282c}
+.in{max-width:1080px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--pool);color:#fff;padding-block:14px}
+header .in{display:flex;align-items:center;gap:12px}header .in>div{flex:1}
+h1{font-size:24px;line-height:1.1;font-weight:800}header p{font-size:16px}#live{font-size:14px;opacity:.85}
+#lang{min-height:44px;border:1px solid #ffffff80;border-radius:10px;background:none;color:#fff;font-weight:600;padding:0 12px}
+</style>
+<header><div class="in"><div><h1>Ganesa Co-Living</h1><p>Pererenan - Bali</p><p id="live" role="status"></p></div><button id="lang"></button></div></header>
+
+<style>
+main{padding-top:16px}
+.two{display:grid;gap:18px}@media(min-width:820px){.two{grid-template-columns:400px minmax(0,1fr);align-items:start}.two>.box{position:sticky;top:16px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dates{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;background:var(--sel);margin-bottom:10px}
+.dates div{padding:8px 12px}.dates div+div{border-left:2px solid var(--card)}.dates span{display:block;font-size:14px;color:var(--soft)}.dates b{font-size:18px}
+.mh{display:flex;align-items:center;justify-content:space-between}.mh b{font-size:18px}.mh button{width:48px;height:48px;border:0;background:none;font-size:28px;color:var(--link)}.mh button:disabled{opacity:.25}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px;text-align:center}
+.cal span{font-size:13px;color:var(--soft);padding:4px 0}
+.cal button{height:44px;border:0;background:none;font-weight:600;padding:0}
+.cal button:disabled{color:var(--soft);opacity:.55;font-weight:400}.cal .none{text-decoration:line-through;color:var(--full)}
+.cal .mid{background:var(--sel)}.cal .end{background:var(--pool);color:#fff;border-radius:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:8px -4px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-weight:600}
+.chips [aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:4px}.hd h2{flex:1}
+.list{display:grid;gap:10px;margin-top:12px}
+.u{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;text-align:left}
+.u>div{flex:1}.u b{font-size:18px;display:block;line-height:1.2}.u small{font-size:14px;color:var(--soft);display:block;overflow-wrap:anywhere}
+.u.no{background:none}.tag{flex:none;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600;color:#fff;background:var(--full)}.tag.dir{background:var(--dir)}.tag.air{background:var(--air)}.tag.book{background:var(--oth);color:#12282c}.tag.hold{background:var(--sun);color:#2a2000}.tag.block{background:var(--block)}.tag.x{background:#c4006a}
+.empty{padding:28px 12px;text-align:center;color:var(--soft)}.empty .b{margin-top:12px;color:#2a2000}
+h3{font-size:16px;margin-top:18px}
+</style>
+<main class="in">
+<section id="v_find" class="two"><div class="box"><div class="dates"><div><span data-t>Check-in</span><b id="dI"></b></div><div><span data-t>Check-out</span><b id="dO"></b></div></div><div id="pick"></div><div class="chips" id="len"></div></div>
+<div><div class="hd"><h2 id="fT" role="status"></h2><button class="b" id="copy" data-t>Copy list</button></div><div id="cats"></div><div class="list" id="fL"></div></div></section>
+
+<style>
+#months{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+#months .box>b{font-size:18px}
+#months .cal button{border-radius:0;font-size:15px}
+#months .dir{background:var(--dir);color:#fff}#months .air{background:var(--air);color:#fff}#months .book{background:var(--oth);color:#12282c}#months .hold{background:var(--sun);color:#2a2000}#months .block{background:var(--block);color:#fff}#months .x{background:#c4006a;color:#fff}
+#months .a{border-radius:12px 0 0 12px}#months .z{border-radius:0 12px 12px 0}#months .a.z{border-radius:12px}
+#months .now{box-shadow:inset 0 0 0 2px var(--link);border-radius:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--soft)}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+#months.all{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}#months.all .box{padding:12px 10px}
+.row{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:stretch;border-top:1px solid var(--line)}.row>b{font-size:13px;line-height:1.15;align-self:center;padding:4px 6px 4px 0}
+.trk{position:relative;height:36px;cursor:cell;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--n)))}
+.trk button{position:absolute;top:4px;bottom:4px;border:0;border-radius:5px;padding:0 5px;font-size:13px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk i{position:absolute;inset-block:0;width:2px;background:var(--full);pointer-events:none}
+.row.top{border:0}.row.top .trk{height:20px;background:none;cursor:default;font-size:13px;color:var(--soft)}.row.top span{position:absolute;transform:translateX(-50%)}
+</style>
+<section id="v_cal" hidden><label for="cU"><h2 data-t>Calendar</h2></label><select id="cU" style="margin-top:10px;font-weight:600"></select>
+<div class="key"><span><i style="background:var(--dir)"></i><span data-t>Direct booking</span></span><span><i style="background:var(--air)"></i><span data-t>Airbnb</span></span><span><i style="background:var(--oth)"></i><span data-t>Booked, other</span></span><span><i style="background:var(--sun)"></i><span data-t>Tentative</span></span><span><i style="background:var(--block)"></i><span data-t>Blocked</span></span><span data-t>Tap a free date to reserve.</span></div><div id="months"></div></section>
+
+<section id="v_book" hidden><div class="hd"><h2 data-t>Bookings</h2><button class="b p w" id="newB" data-t>New booking</button></div>
+<input id="q" type="search" style="margin-top:8px" aria-label="Search"><div class="chips" id="sts"></div><div id="bL"></div></section>
+<section id="v_unit" hidden><div class="hd"><h2 data-t>Rooms</h2></div><div class="list" id="uL"></div></section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:6px 8px 10px}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+nav button{display:grid;justify-items:center;gap:2px;min-height:54px;padding:6px 0;border:0;border-radius:12px;background:none;font-size:14px;font-weight:600;color:var(--soft)}
+nav [aria-pressed=true]{background:var(--sel);color:var(--ink)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{width:min(520px,100%);max-width:none;max-height:92dvh;overflow:auto;border:0;border-radius:20px;padding:18px 16px 22px;background:var(--bg);color:var(--ink)}
+@media(max-width:640px){dialog{margin:auto 0 0;width:100%;border-radius:20px 20px 0 0}}
+dialog::backdrop{background:#04161ab0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}form label,.lb{font-size:14px;font-weight:600}form label>*{margin-top:4px;font-weight:400;font-size:16px}
+.w2{grid-column:1/-1}form .chips{margin-top:2px}.err{color:light-dark(#a81f12,#ff9d8c);font-weight:600}.act{display:flex;gap:8px}.act .p{flex:1;min-height:54px;font-size:18px}
+#toast{position:fixed;z-index:9;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;padding:6px 16px;min-height:48px;border-radius:12px;background:#12282c;color:#fff;border:1px solid #ffffff50}
+#toast button{min-height:44px;border:0;background:none;color:var(--sun);font-weight:800}
+</style>
+<nav><div id="nav">
+<button data-v="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span data-t>Reserve</span></button>
+<button data-v="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/></svg><span data-t>Calendar</span></button>
+<button data-v="book"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-t>Bookings</span></button>
+<button data-v="unit"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg><span data-t>Rooms</span></button></div></nav>
+
+<dialog id="dB" aria-labelledby="hB"><h2 id="hB"></h2><form id="fB">
+<label class="w2"><span data-t>Room</span><select id="bU" required></select></label>
+<label><span data-t>Check-in</span><input id="bI" type="date" required></label><label><span data-t>Check-out</span><input id="bO" type="date" required></label>
+<label class="w2"><span data-t>Guest name</span><input id="bG" maxlength="80" autocomplete="off"></label>
+<div class="w2"><span class="lb" data-t>Status</span><div class="chips" id="bS"></div></div>
+<div class="w2"><span class="lb" data-t>Booked through</span><div class="chips" id="bC"></div></div>
+<label class="w2"><span data-t>Notes</span><textarea id="bN" rows="2" maxlength="500"></textarea></label>
+<p class="err w2" id="eB" role="alert"></p><div class="act w2"><button type="button" class="b" data-close data-t>Cancel</button><button type="button" class="b" id="xB" data-t>Delete</button><button class="b p" id="sB" data-t>Save</button></div></form></dialog>
+<dialog id="dU" aria-labelledby="hU"><h2 id="hU"></h2><form id="fU">
+<label class="w2"><span data-t>Room name</span><input id="uN" required maxlength="60"></label><label class="w2"><span data-t>Floor (LT1, LT2) or type</span><input id="uT" maxlength="40" list="lT"></label><datalist id="lT"></datalist>
+<p class="err w2" id="eU" role="alert"></p><div class="act w2"><button type="button" class="b" data-close data-t>Cancel</button><button class="b p" id="sU" data-t>Save</button></div></form></dialog>
+<dialog id="dP" aria-labelledby="hP"><h2 id="hP">Ganesa Co-Living</h2><form id="fP"><label class="w2"><span data-t>Team PIN</span><input id="pin" required inputmode="numeric" autocomplete="off" maxlength="20"></label><p class="err w2" id="eP" role="alert"></p><div class="act w2"><button class="b p" id="sP" data-t>Open</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden></button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ID={'Team PIN':'PIN tim','Open':'Buka','Wrong PIN.':'PIN salah.','Too many wrong tries. Wait 10 minutes.':'Terlalu banyak salah. Tunggu 10 menit.','Room':'Kamar','Rooms':'Kamar','Room name':'Nama kamar','Floor (LT1, LT2) or type':'Lantai (LT1, LT2) atau tipe','Floor 1 (LT1)':'Lantai 1 (LT1)','Floor 2 (LT2)':'Lantai 2 (LT2)','All rooms':'Semua kamar','Direct booking':'Direct booking','Booked, other':'Terisi, lainnya','Edit room':'Ubah kamar','Room saved':'Kamar tersimpan','room free':'kamar kosong','rooms free':'kamar kosong','This booking was deleted by someone else.':'Booking ini sudah dihapus orang lain.','Check the dates and try again.':'Cek tanggalnya, lalu coba lagi.','Check-in':'Check-in','Check-out':'Check-out','Copy list':'Salin','Booked':'Terisi','Tentative':'Tentatif','Blocked':'Diblokir','Tap a free date to reserve.':'Ketuk tanggal kosong untuk reservasi.','Bookings':'Booking','New booking':'Booking baru','Reserve':'Reservasi','Calendar':'Kalender','Guest name':'Nama tamu','Status':'Status','Booked through':'Sumber booking','Notes':'Catatan','Cancel':'Batal','Delete':'Hapus','Save':'Simpan','Connecting…':'Menghubungkan…','Live, updates for everyone':'Tersambung, update langsung','Can’t reach the data. Check your connection.':'Data belum terjangkau. Cek koneksi.','Pick a date':'Pilih tanggal','night':'malam','nights':'malam','1 week':'1 minggu','1 month':'1 bulan','6 months':'6 bulan','1 year':'1 tahun','All':'Semua','No room is free for these dates. Try other dates.':'Tidak ada kamar kosong di tanggal ini. Coba tanggal lain.','Not available':'Tidak tersedia','Pick a check-out date':'Pilih tanggal check-out','Loading…':'Memuat…','No bookings here yet.':'Belum ada booking.','Staying now':'Sedang menginap','Upcoming':'Akan datang','Past':'Selesai','Search guest or room':'Cari tamu atau kamar','Overlap':'Bentrok','Edit booking':'Ubah booking','Check-out must be after check-in.':'Check-out harus setelah check-in.','Saving…':'Menyimpan…','Someone else is saving. Try again in a moment.':'Orang lain sedang menyimpan. Coba lagi sebentar.','Already taken':'Sudah terisi','Booking saved':'Booking tersimpan','Booking deleted':'Booking dihapus','Booking restored':'Booking dikembalikan','Undo':'Urungkan','List copied':'Daftar disalin','Your browser refused to copy':'Browser menolak menyalin','Free':'Kosong','Couldn’t save. Check your connection and try again.':'Gagal menyimpan. Cek koneksi, lalu coba lagi.','No name':'Tanpa nama','Other agent':'Agen lain','Direct':'Langsung','Search':'Cari'};
+let lang='id';try{lang=localStorage.getItem('lang')||'id'}catch{}
+const t=s=>lang==='id'?ID[s]??s:s;
+const MN={en:['January','February','March','April','May','June','July','August','September','October','November','December'],id:['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']},WD={en:['Mo','Tu','We','Th','Fr','Sa','Su'],id:['Sen','Sel','Rab','Kam','Jum','Sab','Min']};
+// 'Agen lain' dan 'Langsung' adalah nilai tersimpan; label mengikuti bahasa
+const SRC=['Airbnb','Booking.com','Agoda','Facebook','Instagram','WhatsApp','Agen lain','Langsung'],SL=s=>t({'Agen lain':'Other agent','Langsung':'Direct'}[s]||s),ST={book:'Booked',hold:'Tentative',block:'Blocked'};
+const D=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?Date.parse(s+'T00:00:00Z')/864e5:NaN,S=n=>new Date(n*864e5).toISOString().slice(0,10);
+const mS=m=>Date.UTC(Math.floor(m/12),m%12,1)/864e5,mOf=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()*12+d.getUTCMonth()},today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const addM=(n,k)=>{const m=mOf(n)+k,o=n-mS(mOf(n));return Math.min(mS(m)+o,mS(m+1)-1)},mName=m=>MN[lang][m%12]+' '+Math.floor(m/12);
+const fmt=(n,y)=>{const d=new Date(n*864e5);return d.getUTCDate()+' '+MN[lang][d.getUTCMonth()].slice(0,3)+(y?' '+d.getUTCFullYear():'')},nt=n=>n+' '+t(n===1?'night':'nights');
+let tok='',units=[],books=[],gotU=false,gotB=false,view='find',A=today(),Z=A+1,pm=mOf(A),unitC='*',sts='',editB=null,editU=null,bS='book',bC='';
+const F={type:''},hit=(b,x,y)=>b.a<y&&b.z>x,ready=()=>gotU&&gotB;
+const uniq=k=>[...new Set(units.map(u=>u[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,lang,{numeric:true}));
+const chip=(v,l,on)=>`<button type="button" data-c="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`,put=(el,h)=>{if(el._h!==h){const s=[...el.querySelectorAll('.chips')].map(c=>c.scrollLeft);el._h=h;el.innerHTML=h;el.querySelectorAll('.chips').forEach((c,i)=>c.scrollLeft=s[i]||0)}};
+const inF=()=>units.filter(u=>Object.keys(F).every(k=>!F[k]||u[k]===F[k])),head=()=>WD[lang].map(w=>`<span>${w}</span>`).join(''),pad=m=>'<span></span>'.repeat((new Date(mS(m)*864e5).getUTCDay()+6)%7);
+const fl=v=>t({LT1:'Floor 1 (LT1)',LT2:'Floor 2 (LT2)'}[v]||v),sub=u=>esc(fl(u.type)),cl=b=>b.status!=='book'?b.status:b.source==='Airbnb'?'air':b.source==='Langsung'?'dir':'book';
+
+function drawFind(){
+ const T=today(),us=inF();
+ $('dI').textContent=fmt(A,1);$('dO').textContent=Z?fmt(Z,1):t('Pick a date');
+ let h=`<div class="mh"><button data-m="-1" aria-label="‹"${pm<=mOf(T)?' disabled':''}>‹</button><b>${mName(pm)}</b><button data-m="1" aria-label="›">›</button></div><div class="cal">${head()}${pad(pm)}`;
+ for(let d=mS(pm);d<mS(pm+1);d++){const none=ready()&&us.length&&us.every(u=>books.some(b=>b.unit===u.id&&hit(b,d,d+1)));h+=`<button data-d="${d}" class="${d===A||d===Z?'end':Z&&d>A&&d<Z?'mid':none?'none':''}"${d<T?' disabled':''} aria-label="${fmt(d,1)}">${d-mS(pm)+1}</button>`}
+ put($('pick'),h+'</div>');
+ put($('len'),[['1','1 '+t('night')],['3','3 '+t('nights')],['7',t('1 week')],['m1',t('1 month')],['m6',t('6 months')],['m12',t('1 year')]].map(([v,l])=>chip(v,l,!!Z&&Z===(v[0]==='m'?addM(A,+v.slice(1)):A+ +v))).join(''));
+ {const o=uniq('type');if(!o.includes(F.type))F.type='';put($('cats'),o.length>1?`<div class="chips" data-k="type">${chip('',t('All rooms'),!F.type)}${o.map(v=>chip(v,fl(v),F.type===v)).join('')}</div>`:'')}
+ if(!ready()){$('fT').textContent=t('Loading…');$('copy').hidden=true;put($('fL'),'');return}
+ if(!Z){$('fT').textContent=t('Pick a check-out date');$('copy').hidden=true;put($('fL'),'');return}
+ const free=[],no=[];us.forEach(u=>{const b=books.filter(b=>b.unit===u.id&&hit(b,A,Z)).sort((x,y)=>x.a-y.a)[0];b?no.push([u,b]):free.push(u)});
+ $('copy').hidden=!free.length;$('fT').textContent=`${free.length} ${t(free.length===1?'room free':'rooms free')}, ${nt(Z-A)}`;
+ put($('fL'),(free.length?'':`<p class="empty">${t('No room is free for these dates. Try other dates.')}</p>`)
+ +free.map(u=>`<div class="u"><div><b>${esc(u.name)}</b><small>${sub(u)}</small></div><button class="b p" data-r="${esc(u.id)}">${t('Reserve')}</button></div>`).join('')
+ +(no.length?`<h3>${t('Not available')}</h3>`+no.map(([u,b])=>`<button class="u no" data-b="${esc(b.id)}"><div><b>${esc(u.name)}</b></div><span class="tag ${cl(b)}">${fmt(b.a)} – ${fmt(b.z)}</span></button>`).join(''):''))}
+function options(sel){return units.map(u=>`<option value="${esc(u.id)}"${u.id===sel?' selected':''}>${esc(u.name)}${u.type?', '+esc(fl(u.type)):''}</option>`).join('')}
+function drawCal(){
+ if(!units.some(u=>u.id===unitC))unitC='*';put($('cU'),`<option value="*">${t('All rooms')}</option>`+options(unitC));$('months').className=unitC==='*'?'all':'';$('cU').value=unitC;
+ const T=today(),m0=mOf(T),bs=books.filter(b=>b.unit===unitC);let h='';
+ if(!ready())h=`<p class="empty">${t('Loading…')}</p>`;
+ else if(unitC==='*')for(let m=m0;m<m0+12;m++){const x=mS(m),y=mS(m+1),n=y-x,P=v=>Math.min(n,Math.max(0,v-x+.5))/n*100;
+  h+=`<div class="box" style="--n:${n}"><b>${mName(m)}</b><div class="row top"><b></b><div class="trk">${[1,5,10,15,20,25,...(n>29?[30]:[])].map(d=>`<span style="left:${(d-.5)/n*100}%">${d}</span>`).join('')}</div></div>`;
+  for(const u of units)h+=`<div class="row"><b>${esc(u.name)}</b><div class="trk" data-w="${esc(u.id)}" data-x="${x}" data-n="${n}">${books.filter(b=>b.unit===u.id&&b.a<y&&b.z>=x).map(b=>{const l=P(b.a<x?x-1:b.a),r=P(b.z);return r>l?`<button data-b="${esc(b.id)}" class="${cl(b)}" style="left:${l}%;width:calc(${r-l}% - 1px)" aria-label="${esc(u.name)}, ${esc(b.guest||t('No name'))}, ${fmt(b.a,1)} – ${fmt(b.z,1)}">${esc(b.guest||t('No name'))}</button>`:''}).join('')}${T>=x&&T<y?`<i style="left:${(T-x+.5)/n*100}%"></i>`:''}</div></div>`;
+  h+='</div>'}
+ else for(let m=m0;m<m0+12;m++){h+=`<div class="box"><b>${mName(m)}</b><div class="cal">${head()}${pad(m)}`;
+  for(let d=mS(m);d<mS(m+1);d++){const f=bs.filter(b=>hit(b,d,d+1)),b=f[0],l=b?t(f.length>1?'Overlap':ST[b.status])+(b.guest?', '+b.guest:''):t('Free');h+=`<button ${b?`data-b="${esc(b.id)}"`:`data-d="${d}"`} class="${b?(f.length>1?'x':cl(b))+(d===b.a?' a':'')+(d===b.z-1?' z':''):''}${d===T?' now':''}"${d<T&&!b?' disabled':''} aria-label="${fmt(d,1)}, ${esc(l)}">${d-mS(m)+1}</button>`}h+='</div></div>'}
+ put($('months'),h)}
+function drawBook(){
+ $('q').placeholder=t('Search guest or room');put($('sts'),chip('',t('All'),!sts)+Object.keys(ST).map(k=>chip(k,t(ST[k]),sts===k)).join(''));
+ const T=today(),q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),um=new Map(units.map(u=>[u.id,u])),bs=books.filter(b=>{const u=um.get(b.unit);return u&&(!sts||b.status===sts)&&q.every(w=>[u.name,b.guest,b.note,b.source].join(' ').toLowerCase().includes(w))}).sort((a,b)=>a.a-b.a);
+ const card=b=>{const u=um.get(b.unit),x=books.some(o=>o!==b&&o.unit===b.unit&&hit(o,b.a,b.z));return `<button class="u" data-b="${esc(b.id)}"><div><b>${esc(b.guest||t('No name'))}</b><small>${esc(u.name)}</small><small>${fmt(b.a,1)} – ${fmt(b.z,1)}, ${nt(b.z-b.a)}${b.source?', '+esc(SL(b.source)):''}</small></div><span class="tag ${x?'x':cl(b)}">${t(x?'Overlap':ST[b.status])}</span></button>`};
+ const g=[['Staying now',bs.filter(b=>b.a<=T&&b.z>T)],['Upcoming',bs.filter(b=>b.a>T)],['Past',bs.filter(b=>b.z<=T).reverse().slice(0,50)]].filter(x=>x[1].length);
+ put($('bL'),g.length?g.map(([n,l])=>`<h3>${t(n)} (${l.length})</h3><div class="list">${l.slice(0,200).map(card).join('')}</div>`).join(''):`<p class="empty">${t(ready()?'No bookings here yet.':'Loading…')}</p>`)}
+function drawUnit(){put($('uL'),units.map(u=>`<button class="u" data-u="${esc(u.id)}"><div><b>${esc(u.name)}</b><small>${sub(u)}</small></div><span aria-hidden="true">›</span></button>`).join('')||`<p class="empty">${t('Loading…')}</p>`)}
+let liveK='Connecting…';const live=s=>{liveK=s;$('live').textContent=t(s)};
+function draw(){
+ document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'Indonesia':'English';live(liveK);
+ document.querySelectorAll('[data-t]').forEach(e=>{e._t??=e.textContent;e.textContent=t(e._t)});
+ for(const v of['find','cal','book','unit'])$('v_'+v).hidden=v!==view;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ document.querySelectorAll('.w').forEach(b=>b.disabled=!ready());
+ ({find:drawFind,cal:drawCal,book:drawBook,unit:drawUnit})[view]()}
+let tt;function toast(m,undo){const e=$('toast'),b=e.lastElementChild;e.firstElementChild.textContent=m;b.textContent=t('Undo');b.hidden=!undo;b.onclick=()=>{e.hidden=true;undo()};e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?9000:3500)}
+// data di Google Apps Script; tanpa cookie, jadi akun Google di HP tidak berpengaruh
+const API='https://script.google.com/macros/s/AKfycbz83ZomERgdwLKER82uPQLInsWt2hnLWhcnez52hqxBXXHbXTWRjsNYk7_M9r3x7tUe8g/exec';
+const run=async(f,...a)=>{const c=new AbortController(),x=setTimeout(()=>c.abort(),45000);try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({f,a}),credentials:'omit',signal:c.signal})).json();if(r.code==='err')throw 0;return r}finally{clearTimeout(x)}};
+const EM={busy:'Someone else is saving. Try again in a moment.',gone:'This booking was deleted by someone else.',bad:'Check the dates and try again.'},NET='Couldn’t save. Check your connection and try again.';
+const why=r=>r.code==='taken'?`${t('Already taken')}: ${fmt(D(r.clash.in),1)} – ${fmt(D(r.clash.out),1)}${r.clash.guest?', '+r.clash.guest:''}`:t(EM[r.code]||NET);
+
+function chipsB(){put($('bS'),Object.keys(ST).map(k=>chip(k,t(ST[k]),bS===k)).join(''));const s=bC&&!SRC.includes(bC)?[...SRC,bC]:SRC;put($('bC'),s.map(k=>chip(k,SL(k),bC===k)).join(''))}
+function openB(b,u,a,z){if(!b&&!units.length)return;
+ editB=b?.id||null;$('hB').textContent=t(b?'Edit booking':'New booking');$('eB').textContent='';$('bU').innerHTML=options(b?.unit||u||units[0].id);
+ a=b?.a??a??today();$('bI').value=S(a);$('bO').value=S(b?.z??z??a+1);$('bG').value=b?.guest||'';$('bN').value=b?.note||'';bS=b?.status||'book';bC=b?.source||'';chipsB();$('xB').hidden=!b;$('dB').showModal()}
+function openU(u){editU=u.id;$('hU').textContent=t('Edit room');$('eU').textContent='';$('lT').innerHTML=uniq('type').map(v=>`<option value="${esc(v)}">`).join('');$('uN').value=u.name;$('uT').value=u.type;$('dU').showModal()}
+$('fB').onsubmit=async e=>{e.preventDefault();
+ const a=D($('bI').value),z=D($('bO').value),v={unit:$('bU').value,in:$('bI').value,out:$('bO').value,status:bS,source:bC,guest:$('bG').value.trim(),note:$('bN').value.trim()};
+ if(!(z>a)){$('eB').textContent=t('Check-out must be after check-in.');return}
+ const id=editB,b=$('sB');b.disabled=true;b.textContent=t('Saving…');$('eB').textContent='';
+ busy++;try{const r=await run('saveBooking',tok,{id,...v});if(r.code==='auth')return askPin();if(r.code){$('eB').textContent=why(r);return}
+  $('dB').close();take(r);toast(t('Booking saved'))
+ }catch{$('eB').textContent=t(NET)}finally{busy--;b.disabled=false;b.textContent=t('Save')}};
+$('xB').onclick=async()=>{const b=books.find(o=>o.id===editB);if(!b)return $('dB').close();const{a,z,...v}=b;$('xB').disabled=true;busy++;
+ try{const r=await run('deleteBooking',tok,b.id);if(r.code==='auth')return askPin();if(r.code){$('eB').textContent=why(r);return}$('dB').close();take(r);
+  toast(t('Booking deleted'),async()=>{busy++;try{const r=await run('saveBooking',tok,{...v,restore:true});if(r.code)return toast(why(r));take(r);toast(t('Booking restored'))}catch{toast(t(NET))}finally{busy--}})
+ }catch{$('eB').textContent=t(NET)}finally{busy--;$('xB').disabled=false}};
+$('fU').onsubmit=async e=>{e.preventDefault();const b=$('sU');b.disabled=true;busy++;
+ try{const r=await run('saveRoom',tok,{id:editU,name:$('uN').value,type:$('uT').value});if(r.code==='auth')return askPin();if(r.code){$('eU').textContent=why(r);return}$('dU').close();take(r);toast(t('Room saved'))}catch{$('eU').textContent=t(NET)}finally{busy--;b.disabled=false}};
+const on=(e,s)=>e.target.closest(s);
+$('nav').onclick=e=>{const b=on(e,'button');if(b){view=b.dataset.v;draw();scrollTo(0,0)}};
+$('lang').onclick=()=>{lang=lang==='en'?'id':'en';try{localStorage.setItem('lang',lang)}catch{}draw()};
+$('pick').onclick=e=>{const b=on(e,'button');if(!b)return;if(b.dataset.m)pm+=+b.dataset.m;else{const d=+b.dataset.d;if(Z||d<=A){A=d;Z=0}else Z=d}draw()};
+$('len').onclick=e=>{const v=on(e,'button')?.dataset.c;if(v){Z=v[0]==='m'?addM(A,+v.slice(1)):A+ +v;draw()}};
+$('cats').onclick=e=>{const b=on(e,'button');if(b){F[b.parentNode.dataset.k]=b.dataset.c;draw()}};
+$('sts').onclick=e=>{const b=on(e,'button');if(b){sts=b.dataset.c;draw()}};
+$('bS').onclick=e=>{const b=on(e,'button');if(b){bS=b.dataset.c;chipsB()}};$('bC').onclick=e=>{const b=on(e,'button');if(b){bC=bC===b.dataset.c?'':b.dataset.c;chipsB()}};
+document.querySelector('main').addEventListener('click',e=>{let b;if(b=on(e,'[data-r]'))openB(null,b.dataset.r,A,Z);else if(b=on(e,'[data-u]'))openU(units.find(u=>u.id===b.dataset.u));else if(b=on(e,'[data-b]')){const o=books.find(x=>x.id===b.dataset.b);o&&openB(o)}else if(b=on(e,'[data-w]')){const q=b.getBoundingClientRect(),d=+b.dataset.x+Math.max(0,Math.floor((e.clientX-q.left)/q.width*b.dataset.n-.5));if(d>=today())openB(null,b.dataset.w,d)}else if(b=on(e,'#months [data-d]'))openB(null,unitC,+b.dataset.d)});
+$('cU').onchange=()=>{unitC=$('cU').value;draw()};$('q').oninput=drawBook;$('newB').onclick=()=>openB();
+$('bI').onchange=()=>{const a=D($('bI').value);if(a&&!(D($('bO').value)>a))$('bO').value=S(a+1)};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('copy').onclick=async()=>{const l=inF().filter(u=>!books.some(b=>b.unit===u.id&&hit(b,A,Z))),x=`Ganesa Co-Living, ${t('Free')} ${fmt(A,1)} – ${fmt(Z,1)}:\n`+l.map(u=>`- ${u.name}${u.type?' ('+fl(u.type)+')':''}`).join('\n');
+ let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch{const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
+ toast(t(ok?'List copied':'Your browser refused to copy'))};
+
+// data: dimuat ulang tiap 10 detik selama halaman terlihat
+let busy=0,going=false,last='',seq=0;
+function take(d){seq++;const j=JSON.stringify(d);live('Live, updates for everyone');if(j===last)return;last=j;gotU=gotB=true;units=d.units;books=d.books.map(b=>({...b,status:ST[b.status]?b.status:'book',a:D(b.in),z:D(b.out)})).filter(b=>b.z>b.a);draw()}
+async function sync(){if(going||busy||!tok||document.hidden)return;going=true;const s=seq;try{const r=await run('load',tok);if(r.code==='auth')askPin();else if(s===seq&&!busy)take(r)}catch{live('Can’t reach the data. Check your connection.')}finally{going=false}}
+function keep(v){tok=v;try{v?localStorage.setItem('ganesa',v):localStorage.removeItem('ganesa')}catch{}}
+function askPin(){keep('');for(const d of['dB','dU'])$(d).close();$('pin').value='';$('eP').textContent='';if(!$('dP').open)$('dP').showModal()}
+$('dP').oncancel=e=>e.preventDefault();
+$('fP').onsubmit=async e=>{e.preventDefault();const b=$('sP');b.disabled=true;$('eP').textContent='';try{const r=await run('login',$('pin').value);if(r.code){$('eP').textContent=t(r.code==='wait'?'Too many wrong tries. Wait 10 minutes.':'Wrong PIN.')}else{keep(r.token);$('dP').close();sync()}}catch{$('eP').textContent=t('Can’t reach the data. Check your connection.')}finally{b.disabled=false}};
+try{tok=localStorage.getItem('ganesa')||''}catch{}
+draw();tok?sync():askPin();setInterval(sync,10000);document.addEventListener('visibilitychange',sync);
+}
+</script></body></html>
