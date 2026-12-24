@@ -75,7 +75,7 @@ h3{font-size:16px;margin-top:18px}
 
 <section id="v_book" hidden><div class="hd"><h2 data-t>Bookings</h2><button class="b p w" id="newB" data-t>New booking</button></div>
 <input id="q" type="search" style="margin-top:8px" aria-label="Search"><div class="chips" id="sts"></div><div id="bL"></div></section>
-<section id="v_unit" hidden><div class="hd"><h2 data-t>Rooms</h2></div><div class="list" id="uL"></div></section>
+<section id="v_unit" hidden><div class="hd"><h2 data-t>Rooms</h2></div><p id="uS" style="color:var(--soft)"></p><div class="list" id="uL"></div></section>
 </main>
 
 <style>
@@ -104,9 +104,6 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}form la
 <div class="w2"><span class="lb" data-t>Payment</span><div class="chips" id="bC"></div></div>
 <label class="w2"><span data-t>Notes</span><textarea id="bN" rows="2" maxlength="500"></textarea></label>
 <p class="err w2" id="eB" role="alert"></p><div class="act w2"><button type="button" class="b" data-close data-t>Cancel</button><button type="button" class="b" id="xB" data-t>Delete</button><button class="b p" id="sB" data-t>Save</button></div></form></dialog>
-<dialog id="dU" aria-labelledby="hU"><h2 id="hU"></h2><form id="fU">
-<label class="w2"><span data-t>Room name</span><input id="uN" required maxlength="60"></label><label class="w2"><span data-t>Floor</span><input id="uT" maxlength="40" list="lT"></label><datalist id="lT"></datalist>
-<p class="err w2" id="eU" role="alert"></p><div class="act w2"><button type="button" class="b" data-close data-t>Cancel</button><button class="b p" id="sU" data-t>Save</button></div></form></dialog>
 <dialog id="dP" aria-labelledby="hP"><h2 id="hP">GANESA <small>CO LIVING</small></h2><form id="fP"><label class="w2"><span data-t>Team PIN</span><input id="pin" required inputmode="numeric" autocomplete="off" maxlength="20"></label><p class="err w2" id="eP" role="alert"></p><div class="act w2"><button class="b p" id="sP" data-t>Open</button></div></form></dialog>
 <dialog id="dV" aria-labelledby="hV"><h2 id="hV"></h2><div id="vB"></div><div class="act" style="margin-top:16px"><button class="b" data-close>Close</button><button class="b p" id="vE">Edit with PIN</button></div></dialog>
 <dialog id="dK" aria-labelledby="hK"><h2 id="hK">Enter PIN to make changes</h2><form id="fK"><label class="w2">Team PIN<input id="kp" required inputmode="numeric" autocomplete="off" maxlength="20"></label><p class="err w2" id="eK" role="alert"></p><div class="act w2"><button type="button" class="b" data-close>Cancel</button><button class="b p" id="sK">Unlock</button></div></form></dialog>
@@ -122,7 +119,7 @@ const D=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?Date.parse(s+'T00:00:00Z')/864e5:NaN,
 const mS=m=>Date.UTC(Math.floor(m/12),m%12,1)/864e5,mOf=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()*12+d.getUTCMonth()},today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
 const addM=(n,k)=>{const m=mOf(n)+k,o=n-mS(mOf(n));return Math.min(mS(m)+o,mS(m+1)-1)},mName=m=>MN[m%12]+' '+Math.floor(m/12);
 const fmt=(n,y)=>{const d=new Date(n*864e5);return d.getUTCDate()+' '+MN[d.getUTCMonth()].slice(0,3)+(y?' '+d.getUTCFullYear():'')},nt=n=>n+' '+t(n===1?'night':'nights');
-let tok='',units=[],books=[],gotU=false,gotB=false,view='cal',A=today(),Z=A+1,pm=mOf(A),unitC='*',sts='',editB=null,editU=null,bS='book',bC='',ct=true;
+let tok='',units=[],books=[],gotU=false,gotB=false,view='cal',A=today(),Z=A+1,pm=mOf(A),unitC='*',sts='',editB=null,bS='book',bC='',ct=true;
 const F={type:''},hit=(b,x,y)=>b.a<y&&b.z>x,ready=()=>gotU&&gotB;
 const uniq=k=>[...new Set(units.map(u=>u[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const chip=(v,l,on)=>`<button type="button" data-c="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`,put=(el,h)=>{if(el._h!==h){const s=[...el.querySelectorAll('.chips,.sc')].map(c=>c.scrollLeft);el._h=h;el.innerHTML=h;el.querySelectorAll('.chips,.sc').forEach((c,i)=>c.scrollLeft=s[i]||0)}};
@@ -162,7 +159,10 @@ function drawBook(){
  const card=b=>{const u=um.get(b.unit),x=books.some(o=>o!==b&&o.unit===b.unit&&hit(o,b.a,b.z));return `<button class="u" data-b="${esc(b.id)}"><div><b>${esc(b.guest||t('No name'))}</b><small>${esc(u.name)}</small><small>${fmt(b.a,1)} – ${fmt(b.z,1)}, ${nt(b.z-b.a)}</small></div><span class="tag ${x?'x':cl(b)}">${t(x?'Overlap':lab(b))}</span></button>`};
  const g=[['Staying now',bs.filter(b=>b.a<=T&&b.z>T)],['Upcoming',bs.filter(b=>b.a>T)],['Past',bs.filter(b=>b.z<=T).reverse().slice(0,50)]].filter(x=>x[1].length);
  put($('bL'),g.length?g.map(([n,l])=>`<h3>${t(n)} (${l.length})</h3><div class="list">${l.slice(0,200).map(card).join('')}</div>`).join(''):`<p class="empty">${t(ready()?'No bookings here yet.':'Loading…')}</p>`)}
-function drawUnit(){put($('uL'),units.map(u=>`<button class="u" data-u="${esc(u.id)}"><div><b>${esc(u.name)}</b><small>${sub(u)}</small></div><span aria-hidden="true">›</span></button>`).join('')||`<p class="empty">${t('Loading…')}</p>`)}
+function drawUnit(){const T=today();let g='',n=0;
+ const h=units.map(u=>{const bs=books.filter(b=>b.unit===u.id&&b.z>=T).sort((x,y)=>x.a-y.a),c=bs.find(b=>b.a<=T&&b.z>T),o=bs.find(b=>b.z===T&&b.guest!==c?.guest),x=bs.find(b=>b.a>T),N=b=>esc(b.guest||t('No name'));if(c)n++;
+  return (u.type&&u.type!==g?`<h3>${esc(g=u.type)}</h3>`:'')+`<button class="u" data-u="${esc(u.id)}"><div><small style="color:var(--link);font-weight:600">${esc(u.name)}</small><b>${c?N(c):'Free'}</b><small>${c?`${fmt(c.a)} – ${fmt(c.z,1)}, ${nt(c.z-T)} left`:x?`Free until ${fmt(x.a,1)}`:'No upcoming bookings'}</small>${o?`<small>Check-out today: ${N(o)}</small>`:''}${x?`<small>Next: ${N(x)}, ${fmt(x.a)} – ${fmt(x.z,1)}</small>`:''}</div>${c?`<span class="tag ${cl(c)}">${lab(c)}</span>`:''}</button>`}).join('');
+ $('uS').textContent=ready()?`${n} of ${units.length} rooms occupied tonight. Tap a room to see all its bookings.`:'';put($('uL'),h||`<p class="empty">${t('Loading…')}</p>`)}
 let liveK='Connecting…';const live=s=>{liveK=s;$('live').textContent=t(s)};
 function draw(){
  live(liveK);
@@ -185,8 +185,10 @@ let next=null;
 function guard(f){next=f;$('kp').value='';$('eK').textContent='';$('dK').showModal()}
 function showB(b){const u=units.find(x=>x.id===b.unit);$('hV').textContent=b.guest||t('No name');
  $('vB').innerHTML=[['Room',u?.name],['Check-in',fmt(b.a,1)],['Check-out',fmt(b.z,1)],['Stay',nt(b.z-b.a)],['Status',ST[b.status]],['Payment',b.source],['Notes',b.note]].filter(r=>r[1]).map(([k,v])=>`<div class="vr"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
- $('vE').onclick=()=>{$('dV').close();guard(()=>{const n=books.find(x=>x.id===b.id);n?openB(n):toast(t(EM.gone))})};$('dV').showModal()}
-function openU(u){editU=u.id;$('hU').textContent=t('Edit room');$('eU').textContent='';$('lT').innerHTML=uniq('type').map(v=>`<option value="${esc(v)}">`).join('');$('uN').value=u.name;$('uT').value=u.type;$('dU').showModal()}
+ $('vE').hidden=false;$('vE').onclick=()=>{$('dV').close();guard(()=>{const n=books.find(x=>x.id===b.id);n?openB(n):toast(t(EM.gone))})};if(!$('dV').open)$('dV').showModal();$('dV').scrollTop=0}
+function showU(u){const T=today(),l=books.filter(b=>b.unit===u.id&&b.z>T).sort((x,y)=>x.a-y.a);$('hV').textContent=u.name;$('vE').hidden=true;
+ $('vB').innerHTML=l.length?`<div class="list">${l.map(b=>`<button class="u" data-b="${esc(b.id)}"><div><b>${esc(b.guest||t('No name'))}</b><small>${fmt(b.a,1)} – ${fmt(b.z,1)}, ${nt(b.z-b.a)}</small>${b.a<=T?'<small>Staying now</small>':''}</div><span class="tag ${cl(b)}">${lab(b)}</span></button>`).join('')}</div>`:'<p class="empty">No current or upcoming bookings.</p>';$('dV').showModal();$('dV').scrollTop=0}
+$('vB').onclick=e=>{const b=on(e,'[data-b]'),o=b&&books.find(x=>x.id===b.dataset.b);if(o)showB(o)};
 $('fB').onsubmit=async e=>{e.preventDefault();
  const a=D($('bI').value),z=D($('bO').value),v={unit:$('bU').value,in:$('bI').value,out:$('bO').value,status:bS,source:bC,guest:$('bG').value.trim(),note:$('bN').value.trim()};
  if(!(z>a)){$('eB').textContent=t('Check-out must be after check-in.');return}
@@ -198,8 +200,6 @@ $('xB').onclick=async()=>{const b=books.find(o=>o.id===editB);if(!b)return $('dB
  try{const r=await run('deleteBooking',tok,b.id);if(r.code==='auth')return askPin();if(r.code){$('eB').textContent=why(r);return}$('dB').close();take(r);
   toast(t('Booking deleted'),async()=>{busy++;try{const r=await run('saveBooking',tok,{...v,restore:true});if(r.code)return toast(why(r));take(r);toast(t('Booking restored'))}catch{toast(t(NET))}finally{busy--}})
  }catch{$('eB').textContent=t(NET)}finally{busy--;$('xB').disabled=false}};
-$('fU').onsubmit=async e=>{e.preventDefault();const b=$('sU');b.disabled=true;busy++;
- try{const r=await run('saveRoom',tok,{id:editU,name:$('uN').value,type:$('uT').value});if(r.code==='auth')return askPin();if(r.code){$('eU').textContent=why(r);return}$('dU').close();take(r);toast(t('Room saved'))}catch{$('eU').textContent=t(NET)}finally{busy--;b.disabled=false}};
 const on=(e,s)=>e.target.closest(s);
 $('fK').onsubmit=async e=>{e.preventDefault();const b=$('sK');b.disabled=true;b.textContent='Checking…';$('eK').textContent='';try{const r=await run('login',$('kp').value);if(!$('dK').open)return;if(r.code){$('eK').textContent=t(r.code==='wait'?'Too many wrong tries. Wait 10 minutes.':'Wrong PIN.');$('kp').value='';return}keep(r.token);$('dK').close();next?.()}catch{$('eK').textContent=t('Can’t reach the data. Check your connection.')}finally{b.disabled=false;b.textContent='Unlock'}};
 $('nav').onclick=e=>{const b=on(e,'button');if(b){view=b.dataset.v;ct=true;draw();scrollTo(0,0)}};
@@ -209,7 +209,7 @@ $('len').onclick=e=>{const v=on(e,'button')?.dataset.c;if(v){Z=v[0]==='m'?addM(A
 $('cats').onclick=e=>{const b=on(e,'button');if(b){F[b.parentNode.dataset.k]=b.dataset.c;draw()}};
 $('sts').onclick=e=>{const b=on(e,'button');if(b){sts=b.dataset.c;draw()}};
 $('bS').onclick=e=>{const b=on(e,'button');if(b){bS=b.dataset.c;chipsB()}};$('bC').onclick=e=>{const b=on(e,'button');if(b){bC=bC===b.dataset.c?'':b.dataset.c;chipsB()}};
-document.querySelector('main').addEventListener('click',e=>{let b;if(b=on(e,'[data-r]')){const r=b.dataset.r;guard(()=>openB(null,r,A,Z))}else if(b=on(e,'[data-u]')){const i=b.dataset.u;guard(()=>openU(units.find(u=>u.id===i)))}else if(b=on(e,'[data-b]')){const o=books.find(x=>x.id===b.dataset.b);o&&(view==='book'?openB(o):showB(o))}else if(b=on(e,'[data-w]')){const q=b.getBoundingClientRect(),d=+b.dataset.x+Math.max(0,Math.floor((e.clientX-q.left)/q.width*b.dataset.n-.5));const w=b.dataset.w;if(d>=today())guard(()=>openB(null,w,d))}else if(b=on(e,'#months [data-d]')){const d=+b.dataset.d;guard(()=>openB(null,unitC,d))}});
+document.querySelector('main').addEventListener('click',e=>{let b;if(b=on(e,'[data-r]')){const r=b.dataset.r;guard(()=>openB(null,r,A,Z))}else if(b=on(e,'[data-u]')){const i=b.dataset.u;showU(units.find(u=>u.id===i))}else if(b=on(e,'[data-b]')){const o=books.find(x=>x.id===b.dataset.b);o&&(view==='book'?openB(o):showB(o))}else if(b=on(e,'[data-w]')){const q=b.getBoundingClientRect(),d=+b.dataset.x+Math.max(0,Math.floor((e.clientX-q.left)/q.width*b.dataset.n-.5));const w=b.dataset.w;if(d>=today())guard(()=>openB(null,w,d))}else if(b=on(e,'#months [data-d]')){const d=+b.dataset.d;guard(()=>openB(null,unitC,d))}});
 $('cU').onchange=()=>{unitC=$('cU').value;draw()};$('q').oninput=drawBook;$('newB').onclick=()=>openB();
 $('bI').onchange=()=>{const a=D($('bI').value);if(a&&!(D($('bO').value)>a))$('bO').value=S(a+1)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -222,7 +222,7 @@ let busy=0,going=false,last='',seq=0;
 function take(d){seq++;const j=JSON.stringify(d);live('Live, updates for everyone');if(j===last)return;last=j;gotU=gotB=true;units=d.units;books=d.books.map(b=>({...b,status:ST[b.status]?b.status:'book',a:D(b.in),z:D(b.out)})).filter(b=>b.z>b.a);draw()}
 async function sync(){if(going||busy||!tok||document.hidden)return;going=true;const s=seq;try{const r=await run('load',tok);if(r.code==='auth')askPin();else if(s===seq&&!busy)take(r)}catch{live('Can’t reach the data. Check your connection.')}finally{going=false}}
 function keep(v){tok=v;try{v?localStorage.setItem('ganesa',v):localStorage.removeItem('ganesa')}catch{}}
-function askPin(){keep('');for(const d of['dB','dU','dV','dK'])$(d).close();$('pin').value='';$('eP').textContent='';if(!$('dP').open)$('dP').showModal()}
+function askPin(){keep('');for(const d of['dB','dV','dK'])$(d).close();$('pin').value='';$('eP').textContent='';if(!$('dP').open)$('dP').showModal()}
 $('dP').oncancel=e=>e.preventDefault();
 $('fP').onsubmit=async e=>{e.preventDefault();const b=$('sP');b.disabled=true;$('eP').textContent='';try{const r=await run('login',$('pin').value);if(r.code){$('eP').textContent=t(r.code==='wait'?'Too many wrong tries. Wait 10 minutes.':'Wrong PIN.')}else{keep(r.token);$('dP').close();sync()}}catch{$('eP').textContent=t('Can’t reach the data. Check your connection.')}finally{b.disabled=false}};
 try{tok=localStorage.getItem('ganesa')||''}catch{}
