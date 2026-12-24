@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ganesa Co-Living</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c6f7d"><meta name="apple-mobile-web-app-title" content="Ganesa">
@@ -25,9 +25,8 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px so
 header{background:var(--pool);color:#fff;padding-block:14px}
 header .in{display:flex;align-items:center;gap:12px}header .in>div{flex:1}
 h1{font-size:24px;line-height:1.1;font-weight:800}header p{font-size:16px}#live{font-size:14px;opacity:.85}
-#lang{min-height:44px;border:1px solid #ffffff80;border-radius:10px;background:none;color:#fff;font-weight:600;padding:0 12px}
 </style>
-<header><div class="in"><div><h1>Ganesa Co-Living</h1><p>Pererenan - Bali</p><p id="live" role="status"></p></div><button id="lang"></button></div></header>
+<header><div class="in"><div><h1>Ganesa Co-Living</h1><p>Pererenan - Bali</p><p id="live" role="status"></p></div></div></header>
 
 <style>
 main{padding-top:16px}
@@ -66,6 +65,7 @@ h3{font-size:16px;margin-top:18px}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--soft)}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 #months.all{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}#months.all .box{padding:12px 10px}
 .row{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:stretch;border-top:1px solid var(--line)}.row>b{font-size:13px;line-height:1.15;align-self:center;padding:4px 6px 4px 0}
+.fl{font-size:13px;font-weight:600;color:var(--link);background:var(--sel);border-radius:6px;padding:3px 8px;margin-top:4px}
 .trk{position:relative;height:36px;cursor:cell;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--n)))}
 .trk button{position:absolute;top:4px;bottom:4px;border:0;border-radius:5px;padding:0 5px;font-size:13px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .trk i{position:absolute;inset-block:0;width:2px;background:var(--full);pointer-events:none}
@@ -107,7 +107,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}form la
 <label class="w2"><span data-t>Notes</span><textarea id="bN" rows="2" maxlength="500"></textarea></label>
 <p class="err w2" id="eB" role="alert"></p><div class="act w2"><button type="button" class="b" data-close data-t>Cancel</button><button type="button" class="b" id="xB" data-t>Delete</button><button class="b p" id="sB" data-t>Save</button></div></form></dialog>
 <dialog id="dU" aria-labelledby="hU"><h2 id="hU"></h2><form id="fU">
-<label class="w2"><span data-t>Room name</span><input id="uN" required maxlength="60"></label><label class="w2"><span data-t>Floor (LT1, LT2) or type</span><input id="uT" maxlength="40" list="lT"></label><datalist id="lT"></datalist>
+<label class="w2"><span data-t>Room name</span><input id="uN" required maxlength="60"></label><label class="w2"><span data-t>Floor</span><input id="uT" maxlength="40" list="lT"></label><datalist id="lT"></datalist>
 <p class="err w2" id="eU" role="alert"></p><div class="act w2"><button type="button" class="b" data-close data-t>Cancel</button><button class="b p" id="sU" data-t>Save</button></div></form></dialog>
 <dialog id="dP" aria-labelledby="hP"><h2 id="hP">Ganesa Co-Living</h2><form id="fP"><label class="w2"><span data-t>Team PIN</span><input id="pin" required inputmode="numeric" autocomplete="off" maxlength="20"></label><p class="err w2" id="eP" role="alert"></p><div class="act w2"><button class="b p" id="sP" data-t>Open</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden></button></div>
@@ -115,22 +115,19 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}form la
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ID={'Team PIN':'PIN tim','Open':'Buka','Wrong PIN.':'PIN salah.','Too many wrong tries. Wait 10 minutes.':'Terlalu banyak salah. Tunggu 10 menit.','Room':'Kamar','Rooms':'Kamar','Room name':'Nama kamar','Floor (LT1, LT2) or type':'Lantai (LT1, LT2) atau tipe','Floor 1 (LT1)':'Lantai 1 (LT1)','Floor 2 (LT2)':'Lantai 2 (LT2)','All rooms':'Semua kamar','Direct booking':'Direct booking','Booked, other':'Terisi, lainnya','Edit room':'Ubah kamar','Room saved':'Kamar tersimpan','room free':'kamar kosong','rooms free':'kamar kosong','This booking was deleted by someone else.':'Booking ini sudah dihapus orang lain.','Check the dates and try again.':'Cek tanggalnya, lalu coba lagi.','Check-in':'Check-in','Check-out':'Check-out','Copy list':'Salin','Booked':'Terisi','Tentative':'Tentatif','Blocked':'Diblokir','Tap a free date to reserve.':'Ketuk tanggal kosong untuk reservasi.','Bookings':'Booking','New booking':'Booking baru','Reserve':'Reservasi','Calendar':'Kalender','Guest name':'Nama tamu','Status':'Status','Booked through':'Sumber booking','Notes':'Catatan','Cancel':'Batal','Delete':'Hapus','Save':'Simpan','Connecting…':'Menghubungkan…','Live, updates for everyone':'Tersambung, update langsung','Can’t reach the data. Check your connection.':'Data belum terjangkau. Cek koneksi.','Pick a date':'Pilih tanggal','night':'malam','nights':'malam','1 week':'1 minggu','1 month':'1 bulan','6 months':'6 bulan','1 year':'1 tahun','All':'Semua','No room is free for these dates. Try other dates.':'Tidak ada kamar kosong di tanggal ini. Coba tanggal lain.','Not available':'Tidak tersedia','Pick a check-out date':'Pilih tanggal check-out','Loading…':'Memuat…','No bookings here yet.':'Belum ada booking.','Staying now':'Sedang menginap','Upcoming':'Akan datang','Past':'Selesai','Search guest or room':'Cari tamu atau kamar','Overlap':'Bentrok','Edit booking':'Ubah booking','Check-out must be after check-in.':'Check-out harus setelah check-in.','Saving…':'Menyimpan…','Someone else is saving. Try again in a moment.':'Orang lain sedang menyimpan. Coba lagi sebentar.','Already taken':'Sudah terisi','Booking saved':'Booking tersimpan','Booking deleted':'Booking dihapus','Booking restored':'Booking dikembalikan','Undo':'Urungkan','List copied':'Daftar disalin','Your browser refused to copy':'Browser menolak menyalin','Free':'Kosong','Couldn’t save. Check your connection and try again.':'Gagal menyimpan. Cek koneksi, lalu coba lagi.','No name':'Tanpa nama','Other agent':'Agen lain','Direct':'Langsung','Search':'Cari'};
-let lang='id';try{lang=localStorage.getItem('lang')||'id'}catch{}
-const t=s=>lang==='id'?ID[s]??s:s;
-const MN={en:['January','February','March','April','May','June','July','August','September','October','November','December'],id:['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']},WD={en:['Mo','Tu','We','Th','Fr','Sa','Su'],id:['Sen','Sel','Rab','Kam','Jum','Sab','Min']};
-// 'Agen lain' dan 'Langsung' adalah nilai tersimpan; label mengikuti bahasa
-const SRC=['Airbnb','Booking.com','Agoda','Facebook','Instagram','WhatsApp','Agen lain','Langsung'],SL=s=>t({'Agen lain':'Other agent','Langsung':'Direct'}[s]||s),ST={book:'Booked',hold:'Tentative',block:'Blocked'};
+const t=s=>s;
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Mo','Tu','We','Th','Fr','Sa','Su'];
+const SRC=['Airbnb','Booking.com','Agoda','Facebook','Instagram','WhatsApp','Other agent','Direct'],SL=s=>s,ST={book:'Booked',hold:'Tentative',block:'Blocked'};
 const D=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?Date.parse(s+'T00:00:00Z')/864e5:NaN,S=n=>new Date(n*864e5).toISOString().slice(0,10);
 const mS=m=>Date.UTC(Math.floor(m/12),m%12,1)/864e5,mOf=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()*12+d.getUTCMonth()},today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
-const addM=(n,k)=>{const m=mOf(n)+k,o=n-mS(mOf(n));return Math.min(mS(m)+o,mS(m+1)-1)},mName=m=>MN[lang][m%12]+' '+Math.floor(m/12);
-const fmt=(n,y)=>{const d=new Date(n*864e5);return d.getUTCDate()+' '+MN[lang][d.getUTCMonth()].slice(0,3)+(y?' '+d.getUTCFullYear():'')},nt=n=>n+' '+t(n===1?'night':'nights');
+const addM=(n,k)=>{const m=mOf(n)+k,o=n-mS(mOf(n));return Math.min(mS(m)+o,mS(m+1)-1)},mName=m=>MN[m%12]+' '+Math.floor(m/12);
+const fmt=(n,y)=>{const d=new Date(n*864e5);return d.getUTCDate()+' '+MN[d.getUTCMonth()].slice(0,3)+(y?' '+d.getUTCFullYear():'')},nt=n=>n+' '+t(n===1?'night':'nights');
 let tok='',units=[],books=[],gotU=false,gotB=false,view='find',A=today(),Z=A+1,pm=mOf(A),unitC='*',sts='',editB=null,editU=null,bS='book',bC='';
 const F={type:''},hit=(b,x,y)=>b.a<y&&b.z>x,ready=()=>gotU&&gotB;
-const uniq=k=>[...new Set(units.map(u=>u[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,lang,{numeric:true}));
+const uniq=k=>[...new Set(units.map(u=>u[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const chip=(v,l,on)=>`<button type="button" data-c="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`,put=(el,h)=>{if(el._h!==h){const s=[...el.querySelectorAll('.chips')].map(c=>c.scrollLeft);el._h=h;el.innerHTML=h;el.querySelectorAll('.chips').forEach((c,i)=>c.scrollLeft=s[i]||0)}};
-const inF=()=>units.filter(u=>Object.keys(F).every(k=>!F[k]||u[k]===F[k])),head=()=>WD[lang].map(w=>`<span>${w}</span>`).join(''),pad=m=>'<span></span>'.repeat((new Date(mS(m)*864e5).getUTCDay()+6)%7);
-const fl=v=>t({LT1:'Floor 1 (LT1)',LT2:'Floor 2 (LT2)'}[v]||v),sub=u=>esc(fl(u.type)),cl=b=>b.status!=='book'?b.status:b.source==='Airbnb'?'air':b.source==='Langsung'?'dir':'book';
+const inF=()=>units.filter(u=>Object.keys(F).every(k=>!F[k]||u[k]===F[k])),head=()=>WD.map(w=>`<span>${w}</span>`).join(''),pad=m=>'<span></span>'.repeat((new Date(mS(m)*864e5).getUTCDay()+6)%7);
+const fl=v=>v,sub=u=>esc(u.type),cl=b=>b.status!=='book'?b.status:b.source==='Airbnb'?'air':b.source==='Direct'?'dir':'book';
 
 function drawFind(){
  const T=today(),us=inF();
@@ -154,7 +151,7 @@ function drawCal(){
  if(!ready())h=`<p class="empty">${t('Loading…')}</p>`;
  else if(unitC==='*')for(let m=m0;m<m0+12;m++){const x=mS(m),y=mS(m+1),n=y-x,P=v=>Math.min(n,Math.max(0,v-x+.5))/n*100;
   h+=`<div class="box" style="--n:${n}"><b>${mName(m)}</b><div class="row top"><b></b><div class="trk">${[1,5,10,15,20,25,...(n>29?[30]:[])].map(d=>`<span style="left:${(d-.5)/n*100}%">${d}</span>`).join('')}</div></div>`;
-  for(const u of units)h+=`<div class="row"><b>${esc(u.name)}</b><div class="trk" data-w="${esc(u.id)}" data-x="${x}" data-n="${n}">${books.filter(b=>b.unit===u.id&&b.a<y&&b.z>=x).map(b=>{const l=P(b.a<x?x-1:b.a),r=P(b.z);return r>l?`<button data-b="${esc(b.id)}" class="${cl(b)}" style="left:${l}%;width:calc(${r-l}% - 1px)" aria-label="${esc(u.name)}, ${esc(b.guest||t('No name'))}, ${fmt(b.a,1)} – ${fmt(b.z,1)}">${esc(b.guest||t('No name'))}</button>`:''}).join('')}${T>=x&&T<y?`<i style="left:${(T-x+.5)/n*100}%"></i>`:''}</div></div>`;
+  let g='';for(const u of units)h+=(u.type&&u.type!==g?`<div class="fl">${esc(g=u.type)}</div>`:'')+`<div class="row"><b>${esc(u.name)}</b><div class="trk" data-w="${esc(u.id)}" data-x="${x}" data-n="${n}">${books.filter(b=>b.unit===u.id&&b.a<y&&b.z>=x).map(b=>{const l=P(b.a<x?x-1:b.a),r=P(b.z);return r>l?`<button data-b="${esc(b.id)}" class="${cl(b)}" style="left:${l}%;width:calc(${r-l}% - 1px)" aria-label="${esc(u.name)}, ${esc(b.guest||t('No name'))}, ${fmt(b.a,1)} – ${fmt(b.z,1)}">${esc(b.guest||t('No name'))}</button>`:''}).join('')}${T>=x&&T<y?`<i style="left:${(T-x+.5)/n*100}%"></i>`:''}</div></div>`;
   h+='</div>'}
  else for(let m=m0;m<m0+12;m++){h+=`<div class="box"><b>${mName(m)}</b><div class="cal">${head()}${pad(m)}`;
   for(let d=mS(m);d<mS(m+1);d++){const f=bs.filter(b=>hit(b,d,d+1)),b=f[0],l=b?t(f.length>1?'Overlap':ST[b.status])+(b.guest?', '+b.guest:''):t('Free');h+=`<button ${b?`data-b="${esc(b.id)}"`:`data-d="${d}"`} class="${b?(f.length>1?'x':cl(b))+(d===b.a?' a':'')+(d===b.z-1?' z':''):''}${d===T?' now':''}"${d<T&&!b?' disabled':''} aria-label="${fmt(d,1)}, ${esc(l)}">${d-mS(m)+1}</button>`}h+='</div></div>'}
@@ -168,13 +165,12 @@ function drawBook(){
 function drawUnit(){put($('uL'),units.map(u=>`<button class="u" data-u="${esc(u.id)}"><div><b>${esc(u.name)}</b><small>${sub(u)}</small></div><span aria-hidden="true">›</span></button>`).join('')||`<p class="empty">${t('Loading…')}</p>`)}
 let liveK='Connecting…';const live=s=>{liveK=s;$('live').textContent=t(s)};
 function draw(){
- document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'Indonesia':'English';live(liveK);
- document.querySelectorAll('[data-t]').forEach(e=>{e._t??=e.textContent;e.textContent=t(e._t)});
+ live(liveK);
  for(const v of['find','cal','book','unit'])$('v_'+v).hidden=v!==view;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  document.querySelectorAll('.w').forEach(b=>b.disabled=!ready());
  ({find:drawFind,cal:drawCal,book:drawBook,unit:drawUnit})[view]()}
 let tt;function toast(m,undo){const e=$('toast'),b=e.lastElementChild;e.firstElementChild.textContent=m;b.textContent=t('Undo');b.hidden=!undo;b.onclick=()=>{e.hidden=true;undo()};e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?9000:3500)}
-// data di Google Apps Script; tanpa cookie, jadi akun Google di HP tidak berpengaruh
+// data lives in Google Apps Script; no cookies are sent, so Google accounts on the phone don't matter
 const API='https://script.google.com/macros/s/AKfycbz83ZomERgdwLKER82uPQLInsWt2hnLWhcnez52hqxBXXHbXTWRjsNYk7_M9r3x7tUe8g/exec';
 const run=async(f,...a)=>{const c=new AbortController(),x=setTimeout(()=>c.abort(),45000);try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({f,a}),credentials:'omit',signal:c.signal})).json();if(r.code==='err')throw 0;return r}finally{clearTimeout(x)}};
 const EM={busy:'Someone else is saving. Try again in a moment.',gone:'This booking was deleted by someone else.',bad:'Check the dates and try again.'},NET='Couldn’t save. Check your connection and try again.';
@@ -200,7 +196,6 @@ $('fU').onsubmit=async e=>{e.preventDefault();const b=$('sU');b.disabled=true;bu
  try{const r=await run('saveRoom',tok,{id:editU,name:$('uN').value,type:$('uT').value});if(r.code==='auth')return askPin();if(r.code){$('eU').textContent=why(r);return}$('dU').close();take(r);toast(t('Room saved'))}catch{$('eU').textContent=t(NET)}finally{busy--;b.disabled=false}};
 const on=(e,s)=>e.target.closest(s);
 $('nav').onclick=e=>{const b=on(e,'button');if(b){view=b.dataset.v;draw();scrollTo(0,0)}};
-$('lang').onclick=()=>{lang=lang==='en'?'id':'en';try{localStorage.setItem('lang',lang)}catch{}draw()};
 $('pick').onclick=e=>{const b=on(e,'button');if(!b)return;if(b.dataset.m)pm+=+b.dataset.m;else{const d=+b.dataset.d;if(Z||d<=A){A=d;Z=0}else Z=d}draw()};
 $('len').onclick=e=>{const v=on(e,'button')?.dataset.c;if(v){Z=v[0]==='m'?addM(A,+v.slice(1)):A+ +v;draw()}};
 $('cats').onclick=e=>{const b=on(e,'button');if(b){F[b.parentNode.dataset.k]=b.dataset.c;draw()}};
@@ -214,7 +209,7 @@ $('copy').onclick=async()=>{const l=inF().filter(u=>!books.some(b=>b.unit===u.id
  let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch{const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
  toast(t(ok?'List copied':'Your browser refused to copy'))};
 
-// data: dimuat ulang tiap 10 detik selama halaman terlihat
+// data: refreshed every 10 seconds while the page is visible
 let busy=0,going=false,last='',seq=0;
 function take(d){seq++;const j=JSON.stringify(d);live('Live, updates for everyone');if(j===last)return;last=j;gotU=gotB=true;units=d.units;books=d.books.map(b=>({...b,status:ST[b.status]?b.status:'book',a:D(b.in),z:D(b.out)})).filter(b=>b.z>b.a);draw()}
 async function sync(){if(going||busy||!tok||document.hidden)return;going=true;const s=seq;try{const r=await run('load',tok);if(r.code==='auth')askPin();else if(s===seq&&!busy)take(r)}catch{live('Can’t reach the data. Check your connection.')}finally{going=false}}
