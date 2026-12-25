@@ -221,13 +221,19 @@ $('copy').onclick=async()=>{const l=inF().filter(u=>!books.some(b=>b.unit===u.id
 let busy=0,going=false,last='',seq=0;
 function take(d){seq++;const j=JSON.stringify(d);live('Live, updates for everyone');if(j===last)return;last=j;gotU=gotB=true;units=d.units;books=d.books.map(b=>({...b,status:ST[b.status]?b.status:'book',a:D(b.in),z:D(b.out)})).filter(b=>b.z>b.a);draw()}
 async function sync(){if(going||busy||!tok||document.hidden)return;going=true;const s=seq;try{const r=await run('load',tok);if(r.code==='auth')askPin();else if(s===seq&&!busy)take(r)}catch{live('Can’t reach the data. Check your connection.')}finally{going=false}}
-function keep(v){tok=v;try{v?localStorage.setItem('ganesa',v):localStorage.removeItem('ganesa')}catch{}}
+function keep(v){tok=v;try{v?localStorage.setItem('ganesa',v):localStorage.removeItem('ganesa')}catch{}if(v){ut=0;used()}}
 function askPin(){keep('');for(const d of['dB','dV','dK'])$(d).close();$('pin').value='';$('eP').textContent='';if(!$('dP').open)$('dP').showModal()}
 $('dP').oncancel=e=>e.preventDefault();
 $('fP').onsubmit=async e=>{e.preventDefault();const b=$('sP');b.disabled=true;$('eP').textContent='';try{const r=await run('login',$('pin').value);if(r.code){$('eP').textContent=t(r.code==='wait'?'Too many wrong tries. Wait 10 minutes.':'Wrong PIN.')}else{keep(r.token);$('dP').close();sync()}}catch{$('eP').textContent=t('Can’t reach the data. Check your connection.')}finally{b.disabled=false}};
 try{tok=localStorage.getItem('ganesa')||''}catch{}
+// 24 hours without use on this device: ask for the PIN again
+var ut=0,seen;
+function used(){if(Date.now()-ut>6e4){ut=Date.now();try{localStorage.setItem('ganesa-t',ut)}catch{}}}
+function idle(){let v=0;try{v=+localStorage.getItem('ganesa-t')}catch{}if(!tok||!v||Date.now()-v<864e5)return false;if(seen){keep('');location.reload();return true}askPin();$('eP').textContent=t('Not used for 24 hours. Enter the PIN again.');return true}
+function wake(){if(tok&&!document.hidden&&!idle()){used();return seen=true}}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,wake,true);
 // a phone left open overnight moves on to the new day
-let day=today();setInterval(()=>{if(today()!==day){day=today();if(A<day){A=day;Z=A+1;pm=mOf(A)}draw()}},20000);
-draw();tok?sync():askPin();setInterval(sync,10000);document.addEventListener('visibilitychange',sync);
+let day=today();setInterval(()=>{idle();if(today()!==day){day=today();if(A<day){A=day;Z=A+1;pm=mOf(A)}draw()}},20000);
+draw();if(!tok)askPin();else if(wake()||document.hidden)sync();setInterval(sync,10000);document.addEventListener('visibilitychange',()=>{if(wake())sync()});
 }
 </script></body></html>
